@@ -2081,3 +2081,59 @@ body {
   font-weight: 800;
   margin-bottom: 13px;
 }
+
+
+/* PANDUAN PENGGUNAAN */
+.guide-section {
+  margin-top: 43px;
+  scroll-margin-top: 28px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 13px;
+}
+
+.guide-step {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  padding: 19px;
+  transition: .2s ease;
+}
+
+.guide-step:hover {
+  transform: translateY(-3px);
+  border-color: #dcd9ff;
+  box-shadow: 0 9px 24px #5145cd12;
+}
+
+.guide-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eef0ff, #f2eaff);
+  color: #6555d9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.guide-step h3 {
+  margin: 15px 0 7px;
+  color: #35415a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.guide-step p {
+  margin: 0;
+  color: #8b95a8;
+  font-size: 10px;
+  line-height: 1.8;
+}

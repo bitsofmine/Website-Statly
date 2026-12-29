@@ -16,6 +16,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [activeMenu, setActiveMenu] = useState("dashboard");
   const [variableNames, setVariableNames] = useState({});
   const [savingNames, setSavingNames] = useState(false);
   const [namesSaved, setNamesSaved] = useState(false);
@@ -345,16 +346,32 @@ function App() {
 
         <div className="nav-label">MENU UTAMA</div>
         <nav className="navigation">
-          <a className="nav-item active" href="#dashboard">
+          <a
+            className={`nav-item ${activeMenu === "dashboard" ? "active" : ""}`}
+            href="#dashboard"
+            onClick={() => { setActiveMenu("dashboard"); setMobileMenu(false); }}
+          >
             <Home size={19} /> Dashboard
           </a>
-          <a className="nav-item" href="#upload">
+          <a
+            className={`nav-item ${activeMenu === "upload" ? "active" : ""}`}
+            href="#upload"
+            onClick={() => { setActiveMenu("upload"); setMobileMenu(false); }}
+          >
             <FileSpreadsheet size={19} /> Dataset
           </a>
-          <a className="nav-item" href="#analysis">
+          <a
+            className={`nav-item ${activeMenu === "analysis" ? "active" : ""}`}
+            href="#analysis"
+            onClick={() => { setActiveMenu("analysis"); setMobileMenu(false); }}
+          >
             <BarChart3 size={19} /> Analisis Statistik
           </a>
-          <a className="nav-item" href="#guide">
+          <a
+            className={`nav-item ${activeMenu === "guide" ? "active" : ""}`}
+            href="#guide"
+            onClick={() => { setActiveMenu("guide"); setMobileMenu(false); }}
+          >
             <BookOpen size={19} /> Panduan
           </a>
         </nav>
@@ -1249,6 +1266,44 @@ function App() {
                 <div className="analysis-icon pink"><BarChart3 size={21} /></div>
                 <h3>Uji F (Simultan)</h3>
                 <p>Mengetahui signifikansi variabel bebas secara bersama-sama.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="guide-section" id="guide">
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow">PANDUAN PENGGUNAAN</div>
+                <h2>Mulai gunakan Statly</h2>
+                <p>Ikuti langkah berikut untuk melakukan analisis statistik.</p>
+              </div>
+            </div>
+
+            <div className="guide-grid">
+              <div className="guide-step">
+                <span className="guide-number">01</span>
+                <h3>Upload Dataset</h3>
+                <p>Unggah dataset penelitian dalam format Excel melalui bagian Upload Dataset.</p>
+              </div>
+              <div className="guide-step">
+                <span className="guide-number">02</span>
+                <h3>Pilih Variabel</h3>
+                <p>Tentukan variabel yang akan dianalisis dan berikan nama variabel sesuai penelitian.</p>
+              </div>
+              <div className="guide-step">
+                <span className="guide-number">03</span>
+                <h3>Statistik Deskriptif</h3>
+                <p>Lihat ringkasan data seperti mean, median, standar deviasi, varians, dan lainnya.</p>
+              </div>
+              <div className="guide-step">
+                <span className="guide-number">04</span>
+                <h3>Uji Asumsi</h3>
+                <p>Periksa hasil uji normalitas, multikolinearitas, heteroskedastisitas, dan autokorelasi.</p>
+              </div>
+              <div className="guide-step">
+                <span className="guide-number">05</span>
+                <h3>Baca Hasil Analisis</h3>
+                <p>Pelajari hasil pengujian hipotesis dan kesimpulan berdasarkan data penelitian.</p>
               </div>
             </div>
           </section>
