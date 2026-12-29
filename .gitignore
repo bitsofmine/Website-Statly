@@ -1,0 +1,38 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Frontend
+node_modules/
+dist/
+frontend/.env.local
+
+# Backup
+*.bak
+*.bak-*
+*.backup
+*.before-*
+
+# Logs
+*.log
+logs/
+
+# Dataset pribadi
+*.xlsx
+*.xls
+*.csv
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
